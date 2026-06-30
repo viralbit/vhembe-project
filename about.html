@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Vhembe High School</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+    --green:#0b7a3b;
+    --dark-green:#065529;
+    --light-green:#edf9f1;
+    --white:#ffffff;
+    --black:#222;
+}
+
+body{
+    background:white;
+    color:var(--black);
+    line-height:1.7;
+}
+
+/* NAVIGATION */
+
+nav{
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-circle{
+    width:55px;
+    height:55px;
+    border-radius:20%;
+    background:var(--green);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.logo h2{
+    color:var(--green);
+    font-size:1.2rem;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+}
+
+.nav-links a:hover,
+.active{
+    color:var(--green);
+}
+
+.menu-btn{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    height:55vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),
+    rgba(0,0,0,.55)),
+    url('images/img7.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:3.5rem;
+}
+
+.hero p{
+    margin-top:10px;
+}
+
+/* SECTIONS */
+
+.section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--green);
+    margin-bottom:40px;
+    font-size:2.3rem;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+/* HISTORY */
+
+.history{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.history img{
+    width:100%;
+    border-radius:20px;
+}
+
+/* VISION MISSION */
+
+.vm-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.vm-card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    border-top:5px solid var(--green);
+}
+
+.vm-card h3{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+/* VALUES */
+
+.values{
+    background:var(--light-green);
+}
+
+.values-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.value-card{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.value-card h3{
+    color:var(--green);
+    margin-top:10px;
+}
+
+/* PRINCIPAL */
+
+.principal{
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.principal img{
+    width:100%;
+    border-radius:20px;
+}
+
+.principal h3{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+/* TIMELINE */
+
+.timeline{
+    position:relative;
+    max-width:900px;
+    margin:auto;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:50%;
+    width:4px;
+    height:100%;
+    background:var(--green);
+}
+
+.timeline-item{
+    width:50%;
+    padding:20px;
+    position:relative;
+}
+
+.timeline-item:nth-child(odd){
+    left:0;
+}
+
+.timeline-item:nth-child(even){
+    left:50%;
+}
+
+.timeline-content{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.timeline-content h4{
+    color:var(--green);
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.nav-links{
+    position:absolute;
+    top:85px;
+    left:-100%;
+    width:100%;
+    background:white;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    transition:.4s;
+}
+
+.nav-links.active-menu{
+    left:0;
+}
+
+.menu-btn{
+    display:block;
+}
+
+.hero h1{
+    font-size:2.3rem;
+}
+
+.history,
+.principal{
+    grid-template-columns:1fr;
+}
+
+.timeline::before{
+    left:10px;
+}
+
+.timeline-item{
+    width:100%;
+    left:0 !important;
+    padding-left:35px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="nav-container">
+
+<div class="logo">
+<div class="logo-circle"><img src="images/logo.png" alt="logo" length = 55 width = 55 style="border-radius: 20%;"></div>
+<h2>VHEMBE HIGH</h2>
+</div>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html" class="active">About</a></li>
+<li><a href="academics.html">Academics</a></li>
+<li><a href="clubs.html">Clubs</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>About Vhembe High School</h1>
+
+<p>
+Building excellence, discipline and innovation.
+</p>
+
+</div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section class="section">
+
+<h2 class="section-title">Our History</h2>
+
+<div class="history">
+
+<img src="images/OIP (1).webp">
+
+<div class="card">
+
+<p>
+Vhembe High School is a government secondary school located in Beitbridge, Zimbabwe. It has been serving the community since at least the 1980s and is one of the main schools in the area. The school provides education to learners from Beitbridge and surrounding rural communities, offering opportunities for academic growth as well as participation in sports such as football and athletics. Over the years, Vhembe High School has played an important role in the development of education in the district and continues to support learner development through both classroom learning and extracurricular activities.
+</p>
+
+<br>
+
+<p>
+Through commitment to excellence, discipline and
+innovation, the school continues to prepare learners for
+higher education, employment and responsible citizenship.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- VISION MISSION -->
+
+<section class="section">
+
+<h2 class="section-title">
+Vision, Mission & Motto
+</h2>
+
+<div class="vm-grid">
+
+<div class="vm-card">
+
+<h3>Vision</h3>
+
+<p>
+To be a centre of excellence producing innovative,
+responsible and globally competitive citizens.
+</p>
+
+</div>
+
+<div class="vm-card">
+
+<h3>Mission</h3>
+
+<p>
+To provide quality education through academic excellence,
+technology, discipline and community engagement.
+</p>
+
+</div>
+
+<div class="vm-card">
+
+<h3>Motto</h3>
+
+<p>
+Excellence Through Education, Innovation and Discipline.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- VALUES -->
+
+<section class="section values">
+
+<h2 class="section-title">
+Core Values
+</h2>
+
+<div class="values-grid">
+
+<div class="value-card">
+<h3>Integrity</h3>
+<p>Doing what is right at all times.</p>
+</div>
+
+<div class="value-card">
+<h3>Excellence</h3>
+<p>Striving for the highest standards.</p>
+</div>
+
+<div class="value-card">
+<h3>Respect</h3>
+<p>Valuing every individual.</p>
+</div>
+
+<div class="value-card">
+<h3>Innovation</h3>
+<p>Encouraging creativity and problem solving.</p>
+</div>
+
+<div class="value-card">
+<h3>Teamwork</h3>
+<p>Working together for success.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PRINCIPAL -->
+
+<section class="section">
+
+<h2 class="section-title">
+Message From The Head
+</h2>
+
+<div class="principal">
+
+<img src="images/head.PNG">
+
+<div class="card">
+
+<h3>Headmaster's Welcome Message</h3>
+
+<p>
+Welcome to Vhembe High School. We are committed to
+providing a learning environment that promotes academic
+achievement, leadership, discipline and innovation.
+</p>
+
+<br>
+
+<p>
+Our dedicated staff work tirelessly to ensure that every
+learner develops the knowledge, skills and values needed
+to succeed in today's world.
+</p>
+
+<br>
+
+<p>
+We invite parents, students and stakeholders to join us
+in shaping a brighter future for our learners.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section class="section">
+
+<h2 class="section-title">
+School Growth Journey
+</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h4>Foundation</h4>
+<p>School established to serve the local community.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h4>Expansion</h4>
+<p>Growth in student enrolment and facilities.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h4>Technology</h4>
+<p>Introduction of ICT and computer studies.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h4>Innovation</h4>
+<p>Participation in science and innovation projects.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Vhembe High School | Beitbridge, Zimbabwe
+</p>
+
+</footer>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("navLinks")
+.classList.toggle("active-menu");
+}
+
+</script>
+
+</body>
+</html>

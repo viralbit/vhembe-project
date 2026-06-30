@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vhembe High School | Home</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+    --green:#0b7a3b;
+    --dark-green:#065529;
+    --light-green:#eaf7ef;
+    --white:#ffffff;
+    --black:#1a1a1a;
+}
+
+body{
+    background:white;
+    color:var(--black);
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-circle{
+    width:55px;
+    height:55px;
+    border-radius:30%;
+    background:var(--green);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.logo h2{
+    color:var(--green);
+    font-size:1.2rem;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--green);
+}
+
+.menu-btn{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    background:
+    linear-gradient(rgba(0,0,0,.6),
+    rgba(0,0,0,.6)),
+    url('images/img7.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+    font-size:1.1rem;
+}
+
+.hero-buttons{
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+    margin:10px;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--green);
+    color:white;
+}
+
+.btn-secondary{
+    border:2px solid white;
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.clock{
+    margin-top:25px;
+    font-size:1.1rem;
+}
+
+/* WELCOME */
+
+.section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--green);
+    font-size:2.3rem;
+    margin-bottom:40px;
+}
+
+.welcome{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    align-items:center;
+}
+
+.welcome img{
+    width:100%;
+    border-radius:20px;
+}
+
+.welcome-text p{
+    line-height:1.8;
+    color:#555;
+}
+
+/* STATS */
+
+.stats{
+    background:var(--green);
+    color:white;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h3{
+    font-size:3rem;
+}
+
+/* NEWS */
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.news-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.news-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.news-card div{
+    padding:20px;
+}
+
+.news-card h3{
+    color:var(--green);
+    margin-bottom:10px;
+}
+
+/* QUICK LINKS */
+
+.quick{
+    background:var(--light-green);
+}
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.quick-card{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.quick-card h3{
+    color:var(--green);
+    margin-bottom:10px;
+}
+
+.quick-card a{
+    text-decoration:none;
+    color:white;
+    background:var(--green);
+    padding:10px 20px;
+    border-radius:30px;
+    display:inline-block;
+    margin-top:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:2.5rem;
+}
+
+.nav-links{
+    position:absolute;
+    top:85px;
+    left:-100%;
+    background:white;
+    width:100%;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    transition:.4s;
+}
+
+.nav-links.active{
+    left:0;
+}
+
+.menu-btn{
+    display:block;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+<div class="nav-container">
+
+<div class="logo">
+<div class="logo-circle"><img src="images/logo.png" alt="logo" length = 55 width = 55 style="border-radius: 20%;"></div>
+<h2>VHEMBE HIGH</h2>
+</div>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="academics.html">Academics</a></li>
+<li><a href="clubs.html">Clubs</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Vhembe High School</h1>
+
+<p>
+Empowering learners through quality education,
+discipline, innovation and leadership in Beitbridge,
+Zimbabwe.
+</p>
+
+<div class="hero-buttons">
+<a href="about.html" class="btn btn-primary">Learn More</a>
+<a href="contact.html" class="btn btn-secondary">Contact Us</a>
+</div>
+
+<div class="clock" id="clock"></div>
+
+</div>
+
+</section>
+
+<!-- WELCOME -->
+
+<section class="section">
+
+<h2 class="section-title">
+Welcome to Vhembe High School
+</h2>
+
+<div class="welcome">
+
+<img src="images/img7.jpg">
+
+<div class="welcome-text">
+
+<p>
+Vhembe High School is committed to academic excellence,
+character development and innovation. Our goal is to
+prepare students for success in education, leadership,
+technology and community service.
+</p>
+
+<br>
+
+<p>
+Located in Beitbridge, Zimbabwe, our school provides
+a supportive learning environment where learners are
+encouraged to develop their full potential.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="section stats">
+
+<h2 class="section-title" style="color:white;">
+School Statistics
+</h2>
+
+<div class="stats-grid">
+
+<div class="stat">
+<h3 class="counter" data-target="600">0</h3>
+<p>Students</p>
+</div>
+
+<div class="stat">
+<h3 class="counter" data-target="30">0</h3>
+<p>Teachers</p>
+</div>
+
+<div class="stat">
+<h3 class="counter" data-target="15">0</h3>
+<p>Subjects</p>
+</div>
+
+<div class="stat">
+<h3 class="counter" data-target="15">0</h3>
+<p>Clubs & Sports</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- NEWS -->
+
+<section class="section">
+
+<h2 class="section-title">
+Latest School Activities
+</h2>
+
+<div class="news-grid">
+
+<div class="news-card">
+<img src="images/images.jfif">
+<div>
+<h3>Academic Excellence</h3>
+<p>
+Promoting outstanding academic performance through
+quality teaching and learning.
+</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="images/OIP (3).webp">
+<div>
+<h3>Science & Innovation</h3>
+<p>
+Encouraging creativity and scientific innovation
+through practical learning.
+</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="images/img1.jpg">
+<div>
+<h3>Sports Development</h3>
+<p>
+Building teamwork and leadership through sporting
+activities and competitions.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- QUICK LINKS -->
+
+<section class="section quick">
+
+<h2 class="section-title">
+Explore More
+</h2>
+
+<div class="quick-grid">
+
+<div class="quick-card">
+<h3>About Us</h3>
+<p>Learn about our history, mission and vision.</p>
+<a href="about.html">Open</a>
+</div>
+
+<div class="quick-card">
+<h3>Academics</h3>
+<p>Discover our departments and subjects.</p>
+<a href="academics.html">Open</a>
+</div>
+
+<div class="quick-card">
+<h3>Sports & Clubs</h3>
+<p>Explore extracurricular activities.</p>
+<a href="clubs.html">Open</a>
+</div>
+
+<div class="quick-card">
+<h3>Gallery</h3>
+<p>View photos of school activities.</p>
+<a href="gallery.html">Open</a>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>
+© 2026 Vhembe High School | Beitbridge, Zimbabwe
+</p>
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu(){
+document.getElementById("navLinks")
+.classList.toggle("active");
+}
+
+// DIGITAL CLOCK
+
+function updateClock(){
+const now = new Date();
+
+document.getElementById("clock")
+.innerHTML =
+now.toLocaleDateString() +
+" | " +
+now.toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+// COUNTERS
+
+const counters =
+document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+const updateCount=()=>{
+
+const target =
++counter.getAttribute('data-target');
+
+const count =
++counter.innerText;
+
+const increment =
+target/100;
+
+if(count < target){
+counter.innerText =
+Math.ceil(count+increment);
+
+setTimeout(updateCount,20);
+}else{
+counter.innerText =
+target + "+";
+}
+
+};
+
+updateCount();
+
+});
+
+</script>
+
+</body>
+</html>

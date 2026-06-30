@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Vhembe High School</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+    --green:#0b7a3b;
+    --dark-green:#065529;
+    --light-green:#edf9f1;
+    --white:#ffffff;
+    --black:#222;
+}
+
+body{
+    background:#fff;
+    color:var(--black);
+}
+
+/* NAV */
+
+nav{
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-circle{
+    width:55px;
+    height:55px;
+    border-radius:20%;
+    background:var(--green);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.logo h2{
+    color:var(--green);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+}
+
+.nav-links a:hover,
+.active{
+    color:var(--green);
+}
+
+.menu-btn{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    height:50vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url('images/LIB.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:3.2rem;
+}
+
+/* SECTION */
+
+.section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--green);
+    font-size:2.4rem;
+    margin-bottom:40px;
+}
+
+/* GALLERY GRID */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:80%;
+    border-radius:10px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:35px;
+    color:white;
+    cursor:pointer;
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-bottom:50px;
+}
+
+.cat{
+    background:var(--light-green);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.cat h3{
+    color:var(--green);
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.2rem;
+}
+
+.nav-links{
+    position:absolute;
+    top:85px;
+    left:-100%;
+    width:100%;
+    background:white;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    transition:.4s;
+}
+
+.nav-links.active-menu{
+    left:0;
+}
+
+.menu-btn{
+    display:block;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+<div class="nav-container">
+
+<div class="logo">
+<div class="logo-circle"><img src="images/logo.png" alt="logo" length = 55 width = 55 style="border-radius: 20%;"></div>
+<h2>VHEMBE HIGH</h2>
+</div>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="academics.html">Academics</a></li>
+<li><a href="clubs.html">Clubs</a></li>
+<li><a href="gallery.html" class="active">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+<h1>School Gallery</h1>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section">
+
+<h2 class="section-title">Explore Moments</h2>
+
+<div class="categories">
+
+<div class="cat">
+<h3>Academic Life</h3>
+<p>Classroom learning activities</p>
+</div>
+
+<div class="cat">
+<h3>Sports</h3>
+<p>Games and competitions</p>
+</div>
+
+<div class="cat">
+<h3>Events</h3>
+<p>School ceremonies and functions</p>
+</div>
+
+<div class="cat">
+<h3>Science Expo</h3>
+<p>Innovation and exhibitions</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="section">
+
+<h2 class="section-title">Photo Gallery</h2>
+
+<div class="gallery">
+
+<img src="images/img1.jpg" onclick="openImg(this.src)">
+<img src="images/img2.jpg" onclick="openImg(this.src)">
+<img src="images/img10.PNG" onclick="openImg(this.src)">
+<img src="images/img4.jpg" onclick="openImg(this.src)">
+<img src="images/img5.jpg" onclick="openImg(this.src)">
+<img src="images/img8.jpg" onclick="openImg(this.src)">
+<img src="images/img7.jpg" onclick="openImg(this.src)">
+<img src="images/img6 (2).jpg" onclick="openImg(this.src)">
+<img src="images/LIB.jpg" onclick="openImg(this.src)">
+<img src="images/BENA.jpg" onclick="openImg(this.src)">
+<img src="images/3.jpg" onclick="openImg(this.src)">
+<img src="images/23.jpg" onclick="openImg(this.src)">
+<img src="images/2.jpg" onclick="openImg(this.src)">
+<img src="images/i.jpg" onclick="openImg(this.src)">
+<img src="images/OIP.webp" onclick="openImg(this.src)">
+<img src="images/ict.webp" onclick="openImg(this.src)">
+<img src="images/images.jfif" onclick="openImg(this.src)">
+<img src="images/OIP (1).webp" onclick="openImg(this.src)">
+<img src="images/OIP (2).webp" onclick="openImg(this.src)">
+<img src="images/img9.jpg" onclick="openImg(this.src)">
+</div>
+
+</section>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+<span class="close" onclick="closeImg()">×</span>
+<img id="lightbox-img">
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+<p>© 2026 Vhembe High School | Beitbridge, Zimbabwe</p>
+</footer>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("navLinks")
+.classList.toggle("active-menu");
+}
+
+function openImg(src){
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("lightbox-img").src=src;
+}
+
+function closeImg(){
+document.getElementById("lightbox").style.display="none";
+}
+
+document.getElementById("lightbox")
+.addEventListener("click",function(e){
+if(e.target.id==="lightbox"){
+closeImg();
+}
+});
+
+</script>
+
+</body>
+</html>

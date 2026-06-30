@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academics | Vhembe High School</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+    --green:#0b7a3b;
+    --dark-green:#065529;
+    --light-green:#edf9f1;
+    --white:#ffffff;
+    --black:#222;
+}
+
+body{
+    background:#fff;
+    color:var(--black);
+    line-height:1.7;
+}
+
+/* NAVIGATION */
+
+nav{
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-circle{
+    width:55px;
+    height:55px;
+    border-radius:20%;
+    background:var(--green);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.logo h2{
+    color:var(--green);
+    font-size:1.2rem;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+}
+
+.nav-links a:hover,
+.active{
+    color:var(--green);
+}
+
+.menu-btn{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    height:55vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),
+    rgba(0,0,0,.55)),
+    url('images/23.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:3.5rem;
+}
+
+.hero p{
+    margin-top:10px;
+    font-size:1.1rem;
+}
+
+/* GENERAL */
+
+.section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--green);
+    font-size:2.4rem;
+    margin-bottom:40px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    padding:30px;
+}
+
+/* INTRO */
+
+.intro{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+}
+
+/* SUBJECTS */
+
+.subject-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.subject-card{
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+    border-top:5px solid var(--green);
+}
+
+.subject-card:hover{
+    transform:translateY(-8px);
+}
+
+.subject-card h3{
+    color:var(--green);
+    margin-top:15px;
+}
+
+/* DEPARTMENTS */
+
+.departments{
+    background:var(--light-green);
+}
+
+.department-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.department{
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.department h3{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+/* ICT */
+
+.ict{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.ict img{
+    width:100%;
+    border-radius:20px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.achievement{
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.achievement h3{
+    color:var(--green);
+    font-size:2rem;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.3rem;
+}
+
+.nav-links{
+    position:absolute;
+    top:85px;
+    left:-100%;
+    width:100%;
+    background:white;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    transition:.4s;
+}
+
+.nav-links.active-menu{
+    left:0;
+}
+
+.menu-btn{
+    display:block;
+}
+
+.ict{
+    grid-template-columns:1fr;
+}
+
+}
+</style>
+</head>
+<body>
+
+<nav>
+
+<div class="nav-container">
+
+<div class="logo">
+<div class="logo-circle"><img src="images/logo.png" alt="logo" length = 55 width = 55 style="border-radius: 20%;"></div>
+<h2>VHEMBE HIGH</h2>
+</div>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="academics.html" class="active">Academics</a></li>
+<li><a href="clubs.html">Clubs</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>Academic Excellence</h1>
+
+<p>
+Empowering learners through quality education and innovation.
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Academic Programmes</h2>
+
+<div class="card intro">
+
+<p>
+Vhembe High School provides a balanced curriculum designed
+to equip learners with knowledge, practical skills and
+critical thinking abilities needed for success in higher
+education and the modern world.
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">O-Level Subjects</h2>
+
+<div class="subject-grid">
+
+<div class="subject-card">
+<h2><i class="fas fa-book-open"></i></h2>
+<h3>English Language</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-divide"></i></h2>
+<h3>Mathematics</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-globe-africa"></i></h2>
+<h3>Geography</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-landmark"></i></h2>
+<h3>History</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-flask"></i></h2>
+<h3>Combined Science</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-seedling"></i></h2>
+<h3>Agriculture</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-chart-pie"></i></h2>
+<h3>Commerce</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-desktop"></i></h2>
+<h3>Computer Studies</h3>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">A-Level Subjects</h2>
+
+<div class="subject-grid">
+
+<div class="subject-card">
+<h2><i class="fas fa-atom"></i></h2>
+<h3>Physics</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-dna"></i></h2>
+<h3>Biology</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-vial"></i></h2>
+<h3>Chemistry</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-chart-line"></i></h2>
+<h3>Mathematics</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-chart-bar"></i></h2>
+<h3>Business Studies</h3>
+</div>
+
+<div class="subject-card">
+<h2><i class="fas fa-laptop-code"></i></h2>
+<h3>Computer Science</h3>
+</div>
+
+</div>
+
+</section>
+
+<section class="section departments">
+
+<h2 class="section-title">Academic Departments</h2>
+
+<div class="department-grid">
+
+<div class="department">
+<h3>Science Department</h3>
+<p>
+Promotes scientific inquiry, experimentation and innovation
+through Biology, Chemistry and Physics.
+</p>
+</div>
+
+<div class="department">
+<h3>Commercial Department</h3>
+<p>
+Develops business, accounting and entrepreneurship skills.
+</p>
+</div>
+
+<div class="department">
+<h3>Humanities Department</h3>
+<p>
+Provides knowledge in History, Geography and Social Studies.
+</p>
+</div>
+
+<div class="department">
+<h3>Languages Department</h3>
+<p>
+Enhances communication and literacy skills through language learning.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">ICT & Digital Learning</h2>
+
+<div class="ict">
+
+<img src="images/ict.webp">
+
+<div class="card">
+
+<h3 style="color:#0b7a3b;">
+Computer Laboratory
+</h3>
+
+<br>
+
+<p>
+Technology plays an important role in modern education.
+Vhembe High School encourages learners to develop digital
+skills through Computer Studies and ICT programmes.
+</p>
+
+<br>
+
+<p>
+Students gain practical experience in:
+</p>
+
+<ul style="padding-left:20px;margin-top:15px;">
+<li>Computer Applications</li>
+<li>Internet Research</li>
+<li>Programming Fundamentals</li>
+<li>Digital Communication</li>
+<li>Problem Solving Skills</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Academic Highlights</h2>
+
+<div class="achievement-grid">
+
+<div class="achievement">
+<h3>95%</h3>
+<p>Commitment to Academic Excellence</p>
+</div>
+
+<div class="achievement">
+<h3>20+</h3>
+<p>Subjects Offered</p>
+</div>
+
+<div class="achievement">
+<h3>1000+</h3>
+<p>Students Empowered</p>
+</div>
+
+<div class="achievement">
+<h3>21st</h3>
+<p>Century Learning Focus</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Vhembe High School | Beitbridge, Zimbabwe
+</p>
+
+</footer>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("navLinks")
+.classList.toggle("active-menu");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports & Clubs | Vhembe High School</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+    --green:#0b7a3b;
+    --dark-green:#065529;
+    --light-green:#edf9f1;
+    --white:#ffffff;
+    --black:#222;
+}
+
+body{
+    background:white;
+    color:var(--black);
+    line-height:1.7;
+}
+
+/* NAVIGATION */
+
+nav{
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-circle{
+    width:55px;
+    height:55px;
+    border-radius:20%;
+    background:var(--green);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.logo h2{
+    color:var(--green);
+    font-size:1.2rem;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+}
+
+.nav-links a:hover,
+.active{
+    color:var(--green);
+}
+
+.menu-btn{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    height:55vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),
+    rgba(0,0,0,.55)),
+    url('images/OIP\ \(5\).webp');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:3.5rem;
+}
+
+.hero p{
+    margin-top:10px;
+}
+
+/* GENERAL */
+
+.section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--green);
+    font-size:2.4rem;
+    margin-bottom:45px;
+}
+
+/* INTRO */
+
+.intro{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+/* SPORTS */
+
+.sports-grid,
+.club-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+    border-top:5px solid var(--green);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.icon{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:var(--green);
+    margin-bottom:10px;
+}
+
+/* BENEFITS */
+
+.benefits{
+    background:var(--light-green);
+}
+
+.benefit-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.benefit{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.benefit h3{
+    color:var(--green);
+    margin-bottom:10px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievements{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.achievement{
+    background:white;
+    text-align:center;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.achievement h2{
+    color:var(--green);
+    font-size:2.5rem;
+}
+
+/* LEADERSHIP */
+
+.leadership{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.leadership img{
+    width:100%;
+    border-radius:20px;
+}
+
+.info-box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.info-box h3{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.4rem;
+}
+
+.nav-links{
+    position:absolute;
+    top:85px;
+    left:-100%;
+    width:100%;
+    background:white;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    transition:.4s;
+}
+
+.nav-links.active-menu{
+    left:0;
+}
+
+.menu-btn{
+    display:block;
+}
+
+.leadership{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+
+<div class="nav-container">
+
+<div class="logo">
+<div class="logo-circle"><img src="images/logo.png" alt="logo" length = 55 width = 55 style="border-radius: 20%;"></div>
+<h2>VHEMBE HIGH</h2>
+</div>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="academics.html">Academics</a></li>
+<li><a href="clubs.html" class="active">Clubs</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>Sports & Clubs</h1>
+
+<p>
+Building leadership, teamwork and creativity beyond the classroom.
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Student Development</h2>
+
+<div class="intro">
+
+<p>
+At Vhembe High School, education goes beyond academics.
+Students participate in sports, clubs and leadership
+activities that help them develop confidence, teamwork,
+communication skills and responsibility.
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Sports Activities</h2>
+
+<div class="sports-grid">
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-football"></i></div>
+<h3>Soccer</h3>
+<p>Developing teamwork, fitness and competitive spirit.</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-volleyball"></i></div>
+<h3>Volleyball</h3>
+<p>Enhancing coordination, teamwork and discipline.</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-person-running"></i></div>
+<h3>Athletics</h3>
+<p>Building endurance, speed and determination.</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-basketball"></i></div>
+<h3>Basketball</h3>
+<p>Promoting strategy, teamwork and physical fitness.</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-baseball-bat-ball"></i></div>
+<h3>Netball</h3>
+<p>Encouraging teamwork and sportsmanship.</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-trophy"></i></div>
+<h3>Inter-School Competitions</h3>
+<p>Representing the school in regional competitions.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Student Clubs</h2>
+
+<div class="club-grid">
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-flask"></i></div>
+<h3>Science Club</h3>
+<p>
+Promoting scientific research, innovation and experiments.
+</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-microphone-lines"></i></div>
+<h3>Debate Club</h3>
+<p>
+Developing communication and critical thinking skills.
+</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-seedling"></i></div>
+<h3>Environmental Club</h3>
+<p>
+Encouraging environmental conservation and sustainability.
+</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-book-open"></i></div>
+<h3>Reading Club</h3>
+<p>
+Promoting literacy and a culture of reading.
+</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-laptop-code"></i></div>
+<h3>ICT Club</h3>
+<p>
+Introducing students to technology and digital skills.
+</p>
+</div>
+
+<div class="card">
+<div class="icon"><i class="fa-solid fa-masks-theater"></i></div>
+<h3>Drama Club</h3>
+<p>
+Developing creativity, confidence and performance skills.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section benefits">
+
+<h2 class="section-title">
+Benefits of Extracurricular Activities
+</h2>
+
+<div class="benefit-grid">
+
+<div class="benefit">
+<h3>Leadership Skills</h3>
+<p>
+Students learn responsibility, planning and decision-making.
+</p>
+</div>
+
+<div class="benefit">
+<h3>Teamwork</h3>
+<p>
+Activities encourage cooperation and collaboration.
+</p>
+</div>
+
+<div class="benefit">
+<h3>Confidence Building</h3>
+<p>
+Students gain confidence through participation and achievement.
+</p>
+</div>
+
+<div class="benefit">
+<h3>Creativity</h3>
+<p>
+Clubs provide opportunities for innovation and self-expression.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Activity Highlights</h2>
+
+<div class="achievements">
+
+<div class="achievement">
+<h2>15+</h2>
+<p>Sports & Clubs</p>
+</div>
+
+<div class="achievement">
+<h2>100%</h2>
+<p>Student Participation Encouraged</p>
+</div>
+
+<div class="achievement">
+<h2>50+</h2>
+<p>Annual Activities</p>
+</div>
+
+<div class="achievement">
+<h2>∞</h2>
+<p>Learning Opportunities</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">
+Student Leadership
+</h2>
+
+<div class="leadership">
+
+<img src="images/OIP.webp">
+
+<div class="info-box">
+
+<h3>Building Future Leaders</h3>
+
+<p>
+Leadership development is an important part of student
+life at Vhembe High School. Students are encouraged to
+take responsibility, participate in decision-making and
+serve as role models within the school community.
+</p>
+
+<br>
+
+<p>
+Leadership opportunities include prefectship, club
+leadership positions and participation in community
+projects.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Vhembe High School | Beitbridge, Zimbabwe
+</p>
+
+</footer>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("navLinks")
+.classList.toggle("active-menu");
+}
+
+</script>
+
+</body>
+</html>
